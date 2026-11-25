@@ -54,8 +54,14 @@ def audit(workspace, today):
                         errors.append(f'{ident}: 最近冷测不能在未来')
                 except ValueError:
                     errors.append(f'{ident}: 非法日期 {key}={value}')
-            if name == FILES[2] and row['原评分'] != '-':
-                errors.append(f'{ident}: 算法日常台账不使用评分')
+            if name == '算法台账.md':
+                if row['原评分'] != '-':
+                    errors.append(f'{ident}: 算法日常台账不使用评分')
+                queue_flag = row['循环']
+                if queue_flag not in {'是', '否', '待开工', '待核'}:
+                    errors.append(f'{ident}: 非法循环值 {queue_flag!r}')
+                elif row['验收状态'] == '待复默' and queue_flag != '是':
+                    errors.append(f'{ident}: 验收状态为待复默，循环应为是')
             if row['学习经历'] == '未讲' and row['验收状态'] in {'冷测通过','历史通过'}:
                 errors.append(f'{ident}: 未讲却记录通过')
     knowledge = ledgers.get(FILES[0], []) + ledgers.get(FILES[1], [])
@@ -85,8 +91,10 @@ def audit(workspace, today):
         '逾期或今日到期': [{'ID':r['ID'], '题目':r['题目'], '日期':r['复测日期']} for r in due],
         '明日明确到期': [{'ID':r['ID'], '题目':r['题目']} for r in next_due],
         '下次日期待核': undated,
-        '算法在循环': [{'ID':r['ID'], '题目':r['题目']} for r in alg if r['循环']=='是'],
-        '算法已讲未验收': [{'ID':r['ID'], '题目':r['题目']} for r in alg if r['学习经历']=='已讲' and r['验收状态']=='未验收'],
+        '算法在循环': [{'ID':r['ID'], '题目':r['题目'], '复测日期':r['复测日期']}
+                   for r in alg if r['循环']=='是'],
+        '算法已讲未验收': [{'ID':r['ID'], '题目':r['题目'], '复测日期':r['复测日期']}
+                       for r in alg if r['学习经历']=='已讲' and r['验收状态']=='未验收'],
         'errors':errors, 'warnings':warnings
     }
     return summary

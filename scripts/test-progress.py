@@ -54,4 +54,29 @@ class ProgressTests(unittest.TestCase):
         row['原评分']='2'
         self.assertTrue(self.audit([],algorithms=[row])['errors'])
 
+    def test_algorithm_queue_rejects_invalid_or_conflicting_flags(self):
+        for flag, message in [('是 否', '非法循环值'), ('否', '待复默')]:
+            with self.subTest(flag=flag):
+                row = make_row('LC-pending', '-', '待复默')
+                row['循环'] = flag
+                result = self.audit([], algorithms=[row])
+                self.assertTrue(any(message in error for error in result['errors']))
+
+    def test_reopened_and_unassessed_algorithms_keep_recorded_dates(self):
+        reopened = make_row('LC-reopened', '-', '历史通过', due='2026-11-14')
+        reopened['循环'] = '是'
+        unopened = make_row('LC-taught', '-', '未验收', due='2026-11-13')
+        unopened['循环'] = '待开工'
+        unknown = make_row('LC-legacy', '-', '待核')
+        unknown['循环'] = '待核'
+        undated = make_row('LC-pending', '-', '待复默')
+        undated['循环'] = '是'
+        result = self.audit([], algorithms=[reopened, unopened, unknown, undated])
+        self.assertEqual(result['errors'], [])
+        self.assertEqual([(r['ID'], r['复测日期']) for r in result['算法在循环']],
+                         [('LC-reopened', '2026-11-14'), ('LC-pending', '待核')])
+        self.assertEqual([(r['ID'], r['复测日期']) for r in result['算法已讲未验收']],
+                         [('LC-taught', '2026-11-13')])
+        self.assertEqual(result['明日明确到期'], [])
+
 if __name__=='__main__':unittest.main()

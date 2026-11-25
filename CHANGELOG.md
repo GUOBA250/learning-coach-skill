@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1 — 2026-11-25
+
+- Keep standalone learning demonstrations free of required responses, assessments, and retest entries.
+- Put answer-changing assumptions in assessment questions. Clarify missing premises and withdraw affected scores while preserving the learner's answer and correction history.
+- Add an optional profile preference to open new interview fundamentals and project lessons with a sample interview question followed immediately by teaching.
+- Ship the existing local refinements to oral assessment, review scheduling, project lessons, and session stopping rules. Report algorithms awaiting assessment in the local ledger checker.
+
 ## 0.10.0 — 2026-11-12
 
 - Replace conflicting legacy workflows with current mode routing and local-file continuity.
