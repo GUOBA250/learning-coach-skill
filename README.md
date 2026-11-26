@@ -1,140 +1,107 @@
 <div align="center">
   <h1>learning-coach-skill</h1>
   <p><a href="README_EN.md">English</a></p>
-  <p><em>你的私人技术面试陪练：定计划、背八股、刷算法、读项目、模拟面试、错题复习、治拖延。</em></p>
+  <p><em>你的技术面试学习教练，帮你定计划、背八股、刷算法、读项目、模拟面试和复习错题。</em></p>
   <p>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+    <a href="https://www.npmjs.com/package/learning-coach-skill"><img alt="npm version" src="https://img.shields.io/npm/v/learning-coach-skill"></a>
     <img alt="Type: Agent Skill" src="https://img.shields.io/badge/Type-Agent%20Skill-7c3aed">
-    <img alt="Trae Compatible" src="https://img.shields.io/badge/Trae-Compatible-111827">
-    <img alt="Cursor Compatible" src="https://img.shields.io/badge/Cursor-Compatible-00B8D9">
-    <img alt="Claude Code Compatible" src="https://img.shields.io/badge/Claude%20Code-Compatible-7c3aed">
-    <img alt="Codex Compatible" src="https://img.shields.io/badge/Codex-Compatible-0A66C2">
+    <img alt="Codex" src="https://img.shields.io/badge/Codex-Agent%20Skill-0A66C2">
   </p>
 </div>
 
-一个装在 IDE / Agent 里的 AI 学习教练，七件事都在对话里完成。不限前端/后端/全栈，日常学习也能用。
+一个用本地台账续接进度的 AI 学习教练。告诉它面试目标、可用时间和当前基础，就能分阶段排练习。八股、算法和项目各自按实际作答或实践产出记账，下次接着上一次的断点学。
 
-## 七种模式
-
-直接说人话就能触发，也可以加 `/learning-coach` 前缀：
+## 七种学习模式
 
 | 模式 | 这样说 | 它做什么 |
-|---|---|---|
-| 📅 定计划 | `14 天后面试，每天能学 2 小时` | 按倒计时和基础自评（八股/算法/项目）排阶段总览 + 精确到块的任务表；跨天/新会话先出恢复卡片再排表，断档回归旧债按上限截断重排 |
-| 📚 背八股 | `背八股，下一题` | 先给必背清单再讲解；你脱稿讲完只收补丁，不重背 |
-| 🧮 刷算法 | `刷算法，Hot100 下一题` | 题目 → 思路要点 → 完整代码 → 复杂度分析，四步给完即止不发问；配默写循环——默错记下错处、回看题解再默，今天默的明天必排复默，直到你亲口说"我闭卷默出来了"才出队；时间不够砍新题、不砍复习 |
-| 📂 读项目 | `继续读项目，讲 xxx.ts` | 任务先行：先预测再动手验证，对着页面现象 / log 讲机制，代码看懂即可、不背；给你的文件路径先核实再开口，探索用的临时文件验收时清干净 |
-| 🎤 模拟面试 | `模拟面试，前端岗全流程` | 一次一题、不提示，50 分钟走完自我介绍→八股→算法→项目→反问，结束打分给补丁 |
-| 🔁 复习错题 | `复习，今天到期的抽我` | 错题本按 1/3/7/15 天滚动：2 分升档、1 分留档、0 分打回明天 |
-| 🚀 启动学习 | `不想学，帮我开始` | PlanCoach 模式：不讲道理，一次只给一个极小动作 |
+| --- | --- | --- |
+| 📅 定计划 | `14 天后面试，每天能学 2 小时` | 核对已有进度和到期题，按可用时间给阶段目标和任务块，每块写明要完成什么 |
+| 📚 背八股 | `讲讲浏览器的缓存机制` | 先讲机制，把大白话和术语口播放在一起。当堂验收单独出题，按实际作答补缺口 |
+| 🧮 刷算法 | `先复默今天队列里的题` | 从算法台账安排闭卷复默。新题给题意、分步思路、完整代码和复杂度，出队需代码正确且本人明确独立闭卷完成 |
+| 📂 读项目 | `带我讲一次这个页面从点击到数据库的链路` | 从具体业务动作串起代码、数据流与验证证据。面试口述和需求实践按各自目标推进 |
+| 🎤 模拟面试 | `模拟后端一面，一次问一道` | 按目标岗位逐题问，先给完整题面，作答后针对实际回答追问、评分和对账 |
+| 🔁 复习错题 | `抽我今天到期的八股旧题` | 从台账选到期题，记录独立复测和补救，根据结果更新后续安排 |
+| 🚀 启动学习 | `我想学，但坐了半天没开始` | 把开场缩成一个能马上做的小动作，再按当前状态进入学习 |
+
+你也可以只说「汇报进度」「展示一下讲法」或「今天收工」。进度查询只报告已有记录。教学展示直接给样例，作答、评分和复测留给正式学习。收工时保存已发生的进度和下次起点。
 
 ## 30 秒上手
 
-前置：Node.js ≥ 16（仅安装时用到，Skill 本体是纯 Markdown）。
+安装需要 Node.js 16 或更新版本。Skill 本体是 Markdown，日常学习读写由你的客户端完成。
 
 ```bash
 npx learning-coach-skill install
 ```
 
-重启 IDE / Agent，**开一个新对话**：
+在 Codex 开一个新对话，输入 `$` 选择 `learning-coach`，然后告诉它你想做什么。
 
 ```text
-/learning-coach 帮我定计划，14 天后面试，每天能学 2 小时
-/learning-coach 背八股，下一题
-/learning-coach 刷算法，下一题
-/learning-coach 我不想学，帮我开始
+$learning-coach 14 天后面试，每天能学 2 小时，按我当前进度定个计划。
+$learning-coach 讲讲 Vue 的响应式机制，先展示讲法。
+$learning-coach 按台账抽我今天到期的八股，一次一题。
+$learning-coach 我们先收工，保存做到哪一步。
 ```
 
-想缩小范围直接补充就行：章节（"背 Vue 双向绑定"）、题号（"讲 76. 最小覆盖子串"）、文件路径、代码语言（"用 Go 写"）。
-
-## 安装到不同产品
-
-| 产品 | 安装命令 | 安装位置 |
-|------|----------------|----------|
-| 通用 Agent / Codex | `npx learning-coach-skill install` | `~/.agents/skills/learning-coach-skill/` |
-| Trae | `npx learning-coach-skill install --trae` | `~/.trae/skills/learning-coach-skill/` |
-| Cursor | `npx learning-coach-skill install --cursor` | `~/.cursor/rules/learning-coach-skill/` |
-| Claude Code | `npx learning-coach-skill install --claude-code` | `~/.claude/skills/learning-coach-skill/` |
+默认装到 `~/.agents/skills/learning-coach-skill/`。升级时沿用上次的安装目标，安装器会保留已有的自定义画像。如果上次用的是 `--codex`，升级也用同一个参数。可以用 `doctor` 只查看安装位置和状态。
 
 ```bash
-npx learning-coach-skill install --all     # 一次装到全部全局目标
-npx learning-coach-skill doctor            # 只看会装到哪里，不写文件
+npx learning-coach-skill doctor
 ```
-
-只让某个项目使用——进入项目根目录加 `--project`：
-
-```bash
-cd /path/to/your-project
-npx learning-coach-skill install --project --trae   # 落到 ./.trae/rules/learning-coach-skill/
-```
-
-> 升级不会自动生效：已安装的是拷贝，重新执行一次 install 即可。
 
 ## 设计原则
 
-- **打补丁，不重背**：你的口述版就是正式版，只给 ≤5 条补丁（漏点/错句 + 原因），绝不甩标准答案制造"看过=会了"。
-- **分级背，不全背**：🔴 脱稿背 / 🟡 看懂能讲 / ⚪ 眼熟即可；代码、文件路径、API 拼写不背。
-- **复习永远优先**：错题到期先清、复习不占新学时间；时间不够砍新学、不砍复习；连续两天入>出自动安排"止血日"。
-- **项目靠动手**：每块一个小任务，先预测再验证，对着现象讲清因果链即过。
-- **计划会自己调整**：晚上打卡回报完成情况与每块实际用时，每块"计划/实际/差值"当场对账——提前完成必须补量，完不成自动减半且不滚债；某块连续吃力次日自动降级拆小。
-- **断档回来不压垮**：跨天未打卡回归先出恢复卡片，旧债按每日上限截断均摊，断档日不计完成率；连学 7 天主动提醒安排纯复盘日。
-- **进度能接续**：环境支持持久记忆时自动带出错题本和计划状态；不支持则手动把表贴回来。
-- **治拖延有专门模式**：PlanCoach 一次只推一个小动作，直到进入状态。
+- **先讲清，再独立答。** 可以在画像里开启「面试题预览」。八股和项目新课先亮出一道有来源的面试题，接着直接讲，正式验收另行出题。
+- **题干写清前提。** 正式口述一次一问，先给能影响结论的条件，答完再对账。题面缺项影响答案时，撤销该次评分，保留原答和更正记录。
+- **只补你卡住的地方。** 首答、辅导后重述、独立复测分开记。算法闭卷复默按工作区约定排期，参考过题解的当天练习单列。
+- **项目从动作讲到证据。** 从页面或需求出发，用源码、日志和实际验证讲清因果。涉及个人贡献时，区分自己做了什么和 AI 帮了什么。
+- **计划和进度都能续接。** 先读最新台账，再安排复习和新学。块末先记实际完成的内容，再更新快照。临近截止时把未完成的步骤留到下次。
 
 ## 典型一天
 
-1. 早上定计划，拿到今天的块表（热身复习 → 项目 → 八股复习/新学 → 算法 → 打卡，每块带可验收的产出标准）
-2. 按块推进：到期错题在复习块清完才学新内容
-3. 学不动就说"不想学"，让 PlanCoach 拉一把
-4. 晚上打卡，自动拿到调整后的明日计划
-5. 冲刺期用"模拟面试"彩排两次（摸底 + 考前复测），丢分点自动进错题本
+1. **开工。** 给教练今天的可用时间和截止点，先看上次断点和今天到期的题。
+2. **复习。** 闭卷回答一道到期八股，或复默一道算法。答后对账，记录是哪一步需要再练。
+3. **新学或实践。** 学一个完整知识点，或者顺着一个真实项目动作查代码、做验证。计划内的口述验收另给题目。
+4. **收工。** 保存本次实际作答、补救和下一步。下次用台账恢复学习。
+
+## 本地台账与个性化
+
+- **画像。** 从 [配置模板](skill/learning-coach/profiles/TEMPLATE.md) 填一份自己的目标、题源、时间盒和教学偏好。
+- **进度。** 八股、算法、项目的当前状态来自各自台账，快照用于定位下一步。公开包提供规则和模板，学习记录放在自己的工作区。
+- **核对。** 源码仓库提供只读检查脚本，用于核对日期、库存和待复测队列，也会列出已讲但还没验收的算法。运行检查需要 Python 3。 [进度与环境规范](skill/learning-coach/references/rules/进度与环境规范.md)
+
+```bash
+python3 skill/learning-coach/scripts/check_progress.py --workspace /path/to/workspace --date YYYY-MM-DD
+```
 
 ## 目录结构
 
 ```text
 learning-coach-skill/
 ├── skill/learning-coach/
-│   ├── SKILL.md                 # 入口：触发词、分发表、通用约定
-│   ├── profiles/                # 用户配置层：TEMPLATE.md 空白模板 + 示例
-│   └── references/
-│       ├── rules/               # 各模式规范：怎么讲/怎么排/怎么考/怎么不忘
-│       ├── templates/           # 输出模板：任务表、复习战报、任务书长什么样
-│       └── examples/示例对话.md  # 完整示例对话（十六个场景）
-├── bin/learning-coach-skill.js  # 安装 CLI
-├── scripts/check-refs.js        # npm test：校验 Markdown 交叉引用
-├── package.json / README.md / README_EN.md / LICENSE
+│   ├── SKILL.md          # 入口与模式分流
+│   ├── profiles/         # 用户配置模板
+│   ├── references/       # 各模式规则、模板和示例
+│   └── scripts/          # 本地台账检查脚本
+├── bin/                   # npm 安装器
+├── scripts/               # 引用、安装和进度校验测试
+└── CHANGELOG.md
 ```
-
-复制 `skill/learning-coach/` 即可单独迁移，不需要 CLI。
-
-**个性化（Profile）**：规则文件是通用默认值（时间盒、复习间隔、教学格式）；你的目标岗位、可学时长、学习风格等个人参数，复制 `profiles/TEMPLATE.md` 填一份即可。教练启动时读 profile，profile 里明确写出的值覆盖规则默认，没写的走默认。
 
 ## 常见问题
 
-**装完没反应？** ① 重启 IDE / Agent；② 开**新**对话（老对话不注入）；③ `npx learning-coach-skill doctor` 确认路径。
+**装完找不到 Skill？** 先开一个新对话，必要时重启客户端。用 `npx learning-coach-skill doctor` 看默认目标，用过 `--codex` 的话也给 `doctor` 带上同一个参数。
 
-**install 会自动探测产品吗？** 不会，只认显式参数（`--trae` / `--cursor` / `--claude-code` / `--codex`），默认装通用目录。
+**搬到另一个工作区，进度怎么接？** 把现有画像和台账放到你希望继续使用的工作区，明确告诉教练从那里恢复。它会核对已有记录和待办，再排下一步。
 
-**写入报 EACCES？** 先修属主再重装：`sudo chown -R "$(whoami)" ~/.trae ~/.agents ~/.cursor ~/.claude 2>/dev/null`
+**只是想看 AI 会怎么讲？** 直接说「只展示讲法」。示例可以有题目和答案，正式练习和复测在你明确开始后再安排。
 
-**command not found？** 可 `npm install -g learning-coach-skill`，或 clone 后 `node bin/learning-coach-skill.js install`。
+## 最近更新
 
-**重装会动我其他文件吗？** 不会。带 `.installed-manifest.json` 的托管目录只清理本工具旧版本残留；非托管目录只合并覆盖。
+**v0.10.1** 把教学展示与正式验收分开，明确题干缺前提时的评分处理，增加可选的面试题预览，并让进度检查显示已讲未验收的算法。完整历史见 [CHANGELOG.md](./CHANGELOG.md)。
 
-## 维护约定
+## 维护与许可
 
-规则在多份文件里有速查副本（每个模式只加载自己的文件就能工作），改口径必须同步所有副本，各规范文件头部标注了事实源；改完跑 `npm test` 校验交叉引用（断链零容忍）；新增模式要同步规范、模板、示例、SKILL.md 和双语 README；CLI 安装目录由 `.installed-manifest.json` 托管，重装只清旧版本残留、绝不删用户文件。
-
-## License
+通用规则在 `skill/learning-coach/` 维护，个人目标、配置和学习记录放在自己的工作区。修改后运行 `npm test` 检查 Markdown 引用、安装器和本地台账检查脚本。
 
 MIT，完整条款见 [LICENSE](LICENSE)。
-
-## v0.10.0：本地续接与规则清理
-
-- 入口只保留当前规则，旧变更记录移入不默认加载的历史文件。
-- 正式学习、查询、展示、休息、规则维护分开；停止不再触发催学。
-- 项目以画像指定的简历问题地图为主，节点表+STAR，验证按需。
-- `--codex` 安装到 `~/.codex/skills/learning-coach/`；旧版 Agents 安装不会被自动删除，先备份再保留一个有效发现入口。`--all` 不额外安装通用默认副本。
-- 升级保留已有个人画像；公开包不再附带作者私人画像。新用户从模板创建自己的配置。
-- 可用 Python 3 运行 `scripts/check_progress.py --workspace <学习工作区> --date YYYY-MM-DD`，只读核对三线台账的当前状态表，不自动评分或修改进度。格式见进度与环境规范。
-- 浏览器和外部服务是否可用按实际连接核实，不声称未做过的验证成功。

@@ -1,134 +1,107 @@
 <div align="center">
   <h1>learning-coach-skill</h1>
   <p><a href="README.md">中文</a></p>
-  <p><em>Your personal tech-interview coach: planning, Q&A drills, algorithms, source reading, mock interviews, spaced review, anti-procrastination.</em></p>
+  <p><em>A technical interview coach for planning, fundamentals, algorithms, project walkthroughs, mock interviews, and review.</em></p>
   <p>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+    <a href="https://www.npmjs.com/package/learning-coach-skill"><img alt="npm version" src="https://img.shields.io/npm/v/learning-coach-skill"></a>
     <img alt="Type: Agent Skill" src="https://img.shields.io/badge/Type-Agent%20Skill-7c3aed">
-    <img alt="Trae Compatible" src="https://img.shields.io/badge/Trae-Compatible-111827">
-    <img alt="Cursor Compatible" src="https://img.shields.io/badge/Cursor-Compatible-00B8D9">
-    <img alt="Claude Code Compatible" src="https://img.shields.io/badge/Claude%20Code-Compatible-7c3aed">
-    <img alt="Codex Compatible" src="https://img.shields.io/badge/Codex-Compatible-0A66C2">
+    <img alt="Codex" src="https://img.shields.io/badge/Codex-Agent%20Skill-0A66C2">
   </p>
 </div>
 
-An AI learning coach that lives in your IDE / Agent — all seven workflows happen in conversation. Not limited to frontend/backend/full-stack; works for everyday learning too.
+An AI study coach that resumes from local learning records. Share your interview target, available time, and starting point to get a plan in stages. Fundamentals, algorithms, and projects each use evidence from your answers or practical work, so the next session can pick up where you stopped.
 
-## Seven Modes
+## Seven study modes
 
-Just say it in plain words, optionally with a `/learning-coach` prefix:
+| Mode | Try saying | What it does |
+| --- | --- | --- |
+| 📅 Planning | `My interview is in 14 days. I can study two hours a day.` | Checks progress and due reviews, then lays out milestones and study blocks with concrete outcomes |
+| 📚 Interview fundamentals | `Explain how browser caching works.` | Explains the mechanism in plain language and interview terms. An in-session assessment comes separately and uses your own answer |
+| 🧮 Algorithms | `Start with the problems due for closed-book practice.` | Uses the algorithm ledger to queue practice. New problems include the approach, full code, and complexity. A problem leaves the queue when the code is correct and you confirm independent closed-book work |
+| 📂 Project walkthroughs | `Trace this button click from the page to the database.` | Connects the business action to the code, data flow, and evidence. Interview explanations and hands-on work each have their own goals |
+| 🎤 Mock interviews | `Run a first-round backend interview, one question at a time.` | Asks complete questions for the target role and bases follow-ups and feedback on your answers |
+| 🔁 Review | `Quiz me on the fundamentals due today.` | Picks due items from the ledger and records independent retests separately from coached corrections |
+| 🚀 Getting started | `I want to study, but I haven't managed to start.` | Offers one small action you can do immediately, then helps you move into the session |
 
-| Mode | Say | What it does |
-|---|---|---|
-| 📅 Planning | `Interview in 14 days, 2 hours a day` | Stage overview + block-level task table from countdown and self-rated baseline (Q&A / algorithms / projects); cross-day sessions start with a recovery card, lapsed debts are re-split with daily caps |
-| 📚 Q&A drills | `Next question` | Must-memorize list first, then explanations; you recite, the coach only patches — never re-teaches |
-| 🧮 Algorithms | `Next Hot100 problem` | Problem → approach → full code → complexity, four steps and stop, no quizzing; paired with a write-from-memory loop — mistakes logged, re-derive from the solution, repeat tomorrow until you say "I can write it blind" to leave the loop; when time runs short, cut new problems, never review |
-| 📂 Source reading | `Continue reading xxx.ts` | Task-first: predict, then verify hands-on; explain mechanisms against observable page behavior / logs, code is understood not memorized; file paths are verified before given, scratch files cleaned up at acceptance |
-| 🎤 Mock interview | `Mock interview, frontend full loop` | One question at a time, no hints; 50 minutes through self-intro → Q&A → algorithm → project → reverse questions, scored with patches |
-| 🔁 Review | `Quiz me on what's due` | Error notebook on a 1/3/7/15-day schedule: 2 upgrades, 1 stays, 0 goes back to tomorrow |
-| 🚀 Get started | `I can't focus, help me start` | PlanCoach mode: no lectures, one tiny action at a time |
+You can also ask for a progress report, a teaching demonstration, or to wrap up. A progress report reads existing records. A demonstration gives a sample and leaves answers, scores, and retests for a formal session. Wrapping up saves what you finished and where to resume.
 
-## Quick Start
+## Quick start
 
-Requires Node.js ≥ 16 (installer only; the skill itself is pure Markdown).
+Installation requires Node.js 16 or later. The Skill itself is Markdown, and your client handles file access during study.
 
 ```bash
 npx learning-coach-skill install
 ```
 
-Restart your IDE / Agent and **open a new conversation**:
+Open a new conversation in Codex, type `$` to select `learning-coach`, then tell it what you want to do.
 
 ```text
-/learning-coach Plan my prep, interview in 14 days, 2 hours a day
-/learning-coach Next question
-/learning-coach Next algorithm problem
-/learning-coach I can't focus, help me start
+$learning-coach My interview is in 14 days and I can study two hours a day. Plan around my current progress.
+$learning-coach Show me how you would teach Vue reactivity.
+$learning-coach Quiz me on the fundamentals due today, one at a time.
+$learning-coach Let's stop here. Save where I should resume.
 ```
 
-Narrow the scope by just adding context: a chapter ("Vue two-way binding"), a problem number ("problem 76"), a file path, or a language ("write it in Go").
-
-## Install per Product
-
-| Product | Command | Location |
-|------|----------------|----------|
-| Generic Agent / Codex | `npx learning-coach-skill install` | `~/.agents/skills/learning-coach-skill/` |
-| Trae | `npx learning-coach-skill install --trae` | `~/.trae/skills/learning-coach-skill/` |
-| Cursor | `npx learning-coach-skill install --cursor` | `~/.cursor/rules/learning-coach-skill/` |
-| Claude Code | `npx learning-coach-skill install --claude-code` | `~/.claude/skills/learning-coach-skill/` |
+The default destination is `~/.agents/skills/learning-coach-skill/`. Use the same install target when upgrading. The installer preserves customized profiles. If you installed with `--codex`, use that flag again for updates. `doctor` reports the destination and installation status.
 
 ```bash
-npx learning-coach-skill install --all     # all global targets at once
-npx learning-coach-skill doctor            # dry-run: show targets only
+npx learning-coach-skill doctor
 ```
 
-For a single project, run with `--project` from the project root:
+## Design principles
+
+- **Teach first, assess separately.** You can enable an interview-question preview in your profile. A new fundamentals or project lesson opens with a sourced question and immediately explains the topic. The formal question comes later.
+- **State the assumptions.** An oral assessment presents one question at a time with the conditions that affect the answer. If a missing premise affected the result, the coach withdraws the score and keeps the answer and correction in the record.
+- **Fix the specific gap.** A first attempt, a coached retry, and an independent retest each have their own record. Closed-book algorithm practice follows your workspace's review schedule. Work done after reading a solution is recorded separately.
+- **Connect project claims to evidence.** Start with a page action or requirement, then check the code, logs, or actual behavior. Describe your part and any AI assistance accurately when discussing your contribution.
+- **Resume from the ledger.** Read current progress before assigning review or new material. Update the ledger before writing a checkpoint. Near a hard stop, leave the unfinished step for next time.
+
+## A typical day
+
+1. **Get started.** Share today's study window and hard stop, then check your previous checkpoint and due reviews.
+2. **Review.** Answer one due fundamentals question or rewrite one algorithm from memory. Check your answer and record the step to revisit.
+3. **Learn or practice.** Work through one complete topic or trace and verify a real project action. Use a separate question for any scheduled oral assessment.
+4. **Wrap up.** Save your actual attempts, corrections, and next step. Resume from the ledger next time.
+
+## Local records and personalization
+
+- **Profile.** Use the [profile template](skill/learning-coach/profiles/TEMPLATE.md) to set your goals, material, study windows, and teaching preferences.
+- **Progress.** Separate ledgers track fundamentals, algorithms, and projects. A checkpoint tells you where to resume. The public package provides rules and templates, and your study records live in your own workspace.
+- **Checks.** The source repository includes a read-only checker for review dates, inventories, and queues. It also lists algorithm problems you have studied that still await assessment. The checker requires Python 3. [Progress and environment reference](skill/learning-coach/references/rules/进度与环境规范.md)
 
 ```bash
-cd /path/to/your-project
-npx learning-coach-skill install --project --trae   # lands in ./.trae/rules/learning-coach-skill/
+python3 skill/learning-coach/scripts/check_progress.py --workspace /path/to/workspace --date YYYY-MM-DD
 ```
 
-> Updates don't auto-apply: installs are copies — re-run install to upgrade.
-
-## Design Principles
-
-- **Patch, don't re-teach**: your own wording is the official version; the coach gives ≤5 patches (missed points / wrong phrases + why) — never dumps a near-identical model answer to fake "read it = know it".
-- **Graded memorization**: 🔴 recite / 🟡 explain / ⚪ recognize; code, file paths and API spellings are never memorized.
-- **Review always wins**: due cards first, review never yields to new material; two straight days of more-in-than-out triggers a "stop-the-bleed" day.
-- **Projects are hands-on**: one small task per block, predict → verify → explain the causal chain against evidence.
-- **Plans self-adjust**: evening check-in reconciles plan vs actual per block — early finish requires make-up work, under-completion auto-halves without rolling debt; a struggling block gets auto-split smaller the next day.
-- **Lapses never snowball**: returning after missed days starts with a recovery card, old debts re-split with caps; lapse days don't count against completion; 7 straight days triggers a pure-review-day suggestion.
-- **Progress carries over**: read local ledgers and snapshots directly. A private memory service is not required. Unknown dates and assessments stay explicitly unverified.
-- **Anti-procrastination mode**: PlanCoach pushes one tiny action at a time until you're in flow.
-
-## A Typical Day
-
-1. Morning: plan the day, get the block table (warm-up review → project → Q&A review/new → algorithms → check-in, each with verifiable output criteria)
-2. Work the blocks: due cards clear in the review block before new material
-3. Stuck? Say "I can't focus" and let PlanCoach pull you in
-4. Evening: check in, get tomorrow's adjusted plan
-5. Sprint season: rehearse with two mock interviews (baseline + pre-interview), misses flow into the error notebook
-
-## Layout
+## Repository layout
 
 ```text
 learning-coach-skill/
 ├── skill/learning-coach/
-│   ├── SKILL.md                 # entry: triggers, dispatch table, conventions
-│   ├── profiles/                # user config layer: TEMPLATE.md + example
-│   └── references/
-│       ├── rules/               # per-mode rules: how to teach / schedule / quiz / retain
-│       ├── templates/           # output templates: task tables, review reports, briefs
-│       └── examples/            # full example dialogue (16 scenarios)
-├── bin/learning-coach-skill.js  # install CLI
-├── scripts/check-refs.js        # npm test: verifies Markdown cross-references
-├── package.json / README.md / README_EN.md / LICENSE
+│   ├── SKILL.md          # Entry point and mode selection
+│   ├── profiles/         # User profile template
+│   ├── references/       # Mode-specific rules, templates, and examples
+│   └── scripts/          # Local ledger checker
+├── bin/                   # npm installer
+├── scripts/               # Link, installer, and progress checker tests
+└── CHANGELOG.md
 ```
-
-Copy `skill/learning-coach/` to migrate standalone — no CLI needed.
-
-**Personalization (Profile)**: rule files ship generic defaults (timeboxing, review intervals, teaching formats); your target role, available hours and learning style go in one file — copy `profiles/TEMPLATE.md` and fill it in. At startup the coach reads your profile; explicit values override the defaults, everything else falls back to them.
 
 ## FAQ
 
-**No reaction after install?** ① Restart the IDE / Agent; ② open a **new** conversation; ③ run `npx learning-coach-skill doctor` to verify paths.
+**What if the Skill doesn't appear?** Start a new conversation and restart the client if needed. Use `npx learning-coach-skill doctor` to check the default install target. If you used `--codex` when installing, pass it to `doctor` as well.
 
-**Does install auto-detect the product?** No — only explicit flags (`--trae` / `--cursor` / `--claude-code` / `--codex`); default installs to the generic directory.
+**How do I continue in another workspace?** Put your existing profile and records in the workspace you want to use and ask the coach to resume there. It checks the records and pending items before planning your next block.
 
-**EACCES on write?** Fix ownership first: `sudo chown -R "$(whoami)" ~/.trae ~/.agents ~/.cursor ~/.claude 2>/dev/null`
+**What if I only want to see how it teaches?** Ask for a demonstration. You can see sample questions and answers, and you can start a formal exercise separately when you're ready.
 
-**command not found?** Try `npm install -g learning-coach-skill`, or clone and run `node bin/learning-coach-skill.js install`.
+## Recent update
 
-**Will reinstalling touch my other files?** No. Managed directories (with `.installed-manifest.json`) only clean up this tool's old files; unmanaged ones are merge-overwrite only.
+**v0.10.1** separates teaching demonstrations from assessments, clarifies what happens when a question is missing a premise, adds an optional interview-question preview, and reports taught algorithm problems awaiting assessment. See [CHANGELOG.md](./CHANGELOG.md) for the full history.
 
-## Maintenance
+## Maintenance and license
 
-Rules keep lookup copies in several files (each mode can work by loading only its own files) — any wording change must sync all copies; each rule file's header names its source of truth. Run `npm test` after editing (broken links are zero-tolerance). New modes must sync rules, templates, examples, SKILL.md and both READMEs. The CLI install directory is managed via `.installed-manifest.json`: reinstalls only remove this tool's stale files, never user files.
+Shared rules live under `skill/learning-coach/`. Keep personal goals, preferences, and learning records in your own workspace. Run `npm test` to check Markdown links, the installer, and the local progress checker.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## v0.10.0: local continuity
-
-Current rules replace conflicting legacy instructions. Query, demonstration, rest, and assessment are distinct modes. Local ledgers are authoritative; the optional Python 3 checker validates IDs, dates, inventory keys, and memory-writing queues without changing scores. Codex installs to `~/.codex/skills/learning-coach/`; existing personal profiles are preserved. The public package no longer includes the author's private profile. Archive duplicate legacy installations manually after backing them up.
+MIT. See [LICENSE](LICENSE) for the full terms.
