@@ -42,6 +42,33 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual([x['ID'] for x in r['逾期或今日到期']],['overdue'])
         self.assertEqual([x['ID'] for x in r['明日明确到期']],['tomorrow'])
         self.assertIn('unknown',r['下次日期待核'])
+    def test_capacity_separates_overdue_today_future_and_unscheduled(self):
+        result = self.audit([
+            make_row('old-a', group='old', due='2026-11-08'),
+            make_row('old-b', group='old', due='2026-11-09'),
+            make_row('today', due='2026-11-12'),
+            make_row('next', due='2026-11-13'),
+            make_row('pending', due='待排'),
+            make_row('unknown'),
+            make_row('excluded', due='不适用'),
+        ])
+        capacity = result['复习容量依据']
+        self.assertEqual(capacity['已逾期库存键数'], 1)
+        self.assertEqual(capacity['今日到期库存键数'], 1)
+        self.assertEqual(capacity['未来各日到期库存键数'], {'2026-11-13': 1})
+        self.assertEqual(result['下次日期待排'], ['pending'])
+        self.assertEqual(result['下次日期待核'], ['unknown'])
+        self.assertEqual(result['errors'], [])
+
+    def test_invalid_date_does_not_hide_other_valid_due_records(self):
+        result = self.audit([
+            make_row('valid', due='2026-11-12'),
+            make_row('malformed', due='2026-99-01'),
+        ])
+        self.assertEqual(result['复习容量依据']['今日到期库存键数'], 1)
+        self.assertEqual([row['ID'] for row in result['逾期或今日到期']], ['valid'])
+        self.assertEqual(len(result['errors']), 1)
+
     def test_invalid_and_future_dates_fail(self):
         row=make_row('future');row['最近冷测']='2026-11-20'
         r=self.audit([row,make_row('bad',due='2026-99-99')])

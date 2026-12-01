@@ -98,7 +98,7 @@ learning-coach-skill/
 
 ## Recent update
 
-**v0.10.1** separates teaching demonstrations from assessments, clarifies what happens when a question is missing a premise, adds an optional interview-question preview, and reports taught algorithm problems awaiting assessment. See [CHANGELOG.md](./CHANGELOG.md) for the full history.
+**v0.11.0** plans reviews around available capacity, reserves time for independent recall before introducing new material, and rotates review topics. It separates applied exercises from the main interview question and reports overdue, due today, and future reviews separately. See [CHANGELOG.md](./CHANGELOG.md).
 
 ## Maintenance and license
 

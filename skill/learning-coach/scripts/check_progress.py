@@ -8,7 +8,16 @@ from pathlib import Path
 FILES = ['面试问答-八股.md', '面试问答-项目.md', '算法台账.md']
 START, END = '<!-- progress:current:begin -->', '<!-- progress:current:end -->'
 REQUIRED = ['ID','题目','学习经历','验收状态','原评分','最近冷测','复测日期','循环','库存键','钩子','依据']
-UNKNOWN = {'待核', '-', '未报', '不适用'}
+UNKNOWN = {'待核', '-', '未报'}
+NO_DATE = UNKNOWN | {'待排', '不适用'}
+
+def recorded_date(value):
+    try:
+        date = dt.date.fromisoformat(value)
+    except ValueError:
+        return None
+    return date if value == date.isoformat() else None
+
 
 def read_table(path):
     text = path.read_text(encoding='utf-8')
@@ -45,15 +54,14 @@ def audit(workspace, today):
                 errors.append(f'{ident}: 非法评分')
             for key in ['最近冷测', '复测日期']:
                 value = row[key]
-                if value in UNKNOWN:
+                placeholders = NO_DATE if key == '复测日期' else UNKNOWN | {'不适用'}
+                if value in placeholders:
                     continue
-                try:
-                    parsed = dt.date.fromisoformat(value)
-                    if value != parsed.isoformat(): raise ValueError(value)
-                    if key == '最近冷测' and parsed > today:
-                        errors.append(f'{ident}: 最近冷测不能在未来')
-                except ValueError:
+                parsed = recorded_date(value)
+                if parsed is None:
                     errors.append(f'{ident}: 非法日期 {key}={value}')
+                elif key == '最近冷测' and parsed > today:
+                    errors.append(f'{ident}: 最近冷测不能在未来')
             if name == '算法台账.md':
                 if row['原评分'] != '-':
                     errors.append(f'{ident}: 算法日常台账不使用评分')
@@ -77,10 +85,16 @@ def audit(workspace, today):
         if len(ids) > 1:
             warnings.append(f'库存键 {key} 含多条范围可能重叠的记录：{", ".join(ids)}；仅计一个键，需人工核对覆盖范围')
     unknown = [r for r in knowledge if r['验收状态'] == '待核']
-    due = [r for r in knowledge if r['复测日期'] not in UNKNOWN and dt.date.fromisoformat(r['复测日期']) <= today] if not errors else []
+    dated = [(r, date) for r in knowledge if (date := recorded_date(r['复测日期'])) is not None]
+    due = [r for r, date in dated if date <= today]
     tomorrow = today + dt.timedelta(days=1)
-    next_due = [r for r in knowledge if r['复测日期'] == tomorrow.isoformat()]
+    next_due = [r for r, date in dated if date == tomorrow]
     undated = [r['ID'] for r in knowledge if r['复测日期'] in UNKNOWN]
+    pending = [r['ID'] for r in knowledge if r['复测日期'] == '待排']
+    daily = {}
+    for row, date in dated:
+        if date > today:
+            daily.setdefault(date.isoformat(), set()).add(row['库存键'])
     alg = ledgers.get(FILES[2], [])
     summary = {
         '日期': today.isoformat(), '当前记录数': {k: len(v) for k,v in ledgers.items()},
@@ -91,6 +105,13 @@ def audit(workspace, today):
         '逾期或今日到期': [{'ID':r['ID'], '题目':r['题目'], '日期':r['复测日期']} for r in due],
         '明日明确到期': [{'ID':r['ID'], '题目':r['题目']} for r in next_due],
         '下次日期待核': undated,
+        '下次日期待排': pending,
+        '复习容量依据': {
+            '已逾期库存键数': len({r['库存键'] for r, date in dated if date < today}),
+            '今日到期库存键数': len({r['库存键'] for r, date in dated if date == today}),
+            '未来各日到期库存键数': {k: len(daily[k]) for k in sorted(daily)},
+            '口径': '八股与项目按日期组去重；同键有跨日记录时仍需核对覆盖范围。存在校验错误时仅报告可解析日期，先核对异常行再排题。',
+        },
         '算法在循环': [{'ID':r['ID'], '题目':r['题目'], '复测日期':r['复测日期']}
                    for r in alg if r['循环']=='是'],
         '算法已讲未验收': [{'ID':r['ID'], '题目':r['题目'], '复测日期':r['复测日期']}

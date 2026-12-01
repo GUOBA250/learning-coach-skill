@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-12-01
+
+- 按到期负担、实际用时和板块覆盖安排复习，开新前预留独立复测容量。
+- 统一按时段切块、应用与主问题验收、补述和复测的记录规则。
+- 进度核对区分逾期、今日、未来与待排；异常日期不隐藏其余有效记录。
+
 ## 0.10.1 — 2026-11-25
 
 - Keep standalone learning demonstrations free of required responses, assessments, and retest entries.
