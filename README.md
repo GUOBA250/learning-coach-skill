@@ -63,6 +63,16 @@ $learning-coach 我们先收工，保存做到哪一步。
 npx learning-coach-skill doctor
 ```
 
+## 搭配 Learning Coach Bridge
+
+Learning Coach Skill 可以独立使用，负责选题、排课、台账、闭卷验收与错题复测。需要直接在原生 ChatGPT 里听课时，可以加上 Bridge，由 Skill 传递当前任务与必要上下文，由 Bridge 保存教学断点并把结构化成果交还给 Codex。
+
+1. 在学习工作区安装 Skill，继续使用已有三份台账。
+2. 按 Bridge 的说明克隆仓库、绑定一个已建的原生 ChatGPT 会话，在工作区配置中加入交接入口。
+3. 在 Codex 选题，需要深讲时转到 ChatGPT。学完在 ChatGPT 说「教学结束」，再回 Codex 说「继续学习」。Codex 验证成果并安排独立复测；中途暂停或换会话可先保存断点。
+
+现有台账仍是唯一的进度来源。Bridge 的本地会话绑定和断点用于恢复任务。 [Bridge 安装与使用](https://github.com/GUOBA250/learning-coach-bridge#安装与绑定)
+
 ## 设计原则
 
 - **先讲清，再独立答。** 可以在画像里开启「面试题预览」。八股和项目新课先亮出一道有来源的面试题，接着直接讲，正式验收另行出题。

@@ -63,6 +63,16 @@ The default destination is `~/.agents/skills/learning-coach-skill/`. Use the sam
 npx learning-coach-skill doctor
 ```
 
+## Use with Learning Coach Bridge
+
+Learning Coach Skill works on its own for planning, question selection, closed-book assessment, and local review records. Add Bridge when you want to learn directly in native ChatGPT. The Skill hands off the current item and the necessary context. Bridge preserves teaching checkpoints and returns a structured outcome to Codex.
+
+1. Install the Skill in your study workspace and keep your existing three ledgers.
+2. Follow the Bridge guide to clone the repository, bind an existing native ChatGPT conversation, and add the handoff instructions to your workspace configuration.
+3. Choose a study item in Codex and move to ChatGPT for a deep lesson. Send **教学结束** (“End the lesson”) in ChatGPT, then **继续学习** (“Continue studying”) in Codex. Codex validates the outcome and schedules an independent retest. Save a checkpoint before pausing or switching conversations.
+
+Progress still comes from your existing ledgers. Bridge stores its local conversation bindings and checkpoints for resumption. [Bridge setup and workflow](https://github.com/GUOBA250/learning-coach-bridge/blob/main/README_EN.md#setup)
+
 ## Design principles
 
 - **Teach first, assess separately.** You can enable an interview-question preview in your profile. A new fundamentals or project lesson opens with a sourced question and immediately explains the topic. The formal question comes later.
