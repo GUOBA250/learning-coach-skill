@@ -12,19 +12,33 @@
 
 An AI study coach that resumes from local learning records. Share your interview target, available time, and starting point to get a plan in stages. Fundamentals, algorithms, and projects each use evidence from your answers or practical work, so the next session can pick up where you stopped.
 
+The coach helps you understand the material and eventually solve problems without AI. Plans organize study time, practice reveals gaps, independent assessment checks what you can do, and the ledger carries the evidence into the next session.
+
 ## Seven study modes
 
 | Mode | Try saying | What it does |
 | --- | --- | --- |
 | 📅 Planning | `My interview is in 14 days. I can study two hours a day.` | Checks progress and due reviews, then lays out milestones and study blocks with concrete outcomes |
 | 📚 Interview fundamentals | `Explain how browser caching works.` | Explains the mechanism in plain language and interview terms. An in-session assessment comes separately and uses your own answer |
-| 🧮 Algorithms | `Start with the problems due for closed-book practice.` | Uses the algorithm ledger to queue practice. New problems include the approach, full code, and complexity. A problem leaves the queue when the code is correct and you confirm independent closed-book work |
+| 🧮 Algorithms | `Start with the problems due for closed-book practice.` | Uses the algorithm ledger to queue practice. New lessons can trace the reasoning, the code, and state changes. A problem leaves the queue after correct, confirmed independent closed-book work and any review interval required by the workspace |
 | 📂 Project walkthroughs | `Trace this button click from the page to the database.` | Connects the business action to the code, data flow, and evidence. Interview explanations and hands-on work each have their own goals |
 | 🎤 Mock interviews | `Run a first-round backend interview, one question at a time.` | Asks complete questions for the target role and bases follow-ups and feedback on your answers |
 | 🔁 Review | `Quiz me on the fundamentals due today.` | Picks due items from the ledger and records independent retests separately from coached corrections |
 | 🚀 Getting started | `I want to study, but I haven't managed to start.` | Offers one small action you can do immediately, then helps you move into the session |
 
 You can also ask for a progress report, a teaching demonstration, or to wrap up. A progress report reads existing records. A demonstration gives a sample and leaves answers, scores, and retests for a formal session. Wrapping up saves what you finished and where to resume.
+
+## Five ways to work through a topic
+
+| Intent | Example |
+| --- | --- |
+| Deep lesson | “Use one tree to derive the diameter algorithm and explain what each call returns.” |
+| Focused question | “Why does this line add one?” |
+| Step-by-step lesson | “Explain one step at a time and wait for me to continue.” |
+| Independent assessment | “Use my ledger to test me closed-book. Give me just the question.” |
+| Quick review | “Give me the core idea and common pitfalls.” |
+
+State tables and diagrams make timing and data changes visible in chat. When the same misconception keeps recurring, the coach pauses questions and rebuilds the mental model before resuming practice. You can explicitly request a standalone HTML demo. Algorithm lessons connect shared patterns to relevant problems verified in the ledger. [Teaching examples](skill/learning-coach/references/examples/教学示例.md)
 
 ## Quick start
 
@@ -53,7 +67,7 @@ npx learning-coach-skill doctor
 
 - **Teach first, assess separately.** You can enable an interview-question preview in your profile. A new fundamentals or project lesson opens with a sourced question and immediately explains the topic. The formal question comes later.
 - **State the assumptions.** An oral assessment presents one question at a time with the conditions that affect the answer. If a missing premise affected the result, the coach withdraws the score and keeps the answer and correction in the record.
-- **Fix the specific gap.** A first attempt, a coached retry, and an independent retest each have their own record. Closed-book algorithm practice follows your workspace's review schedule. Work done after reading a solution is recorded separately.
+- **Identify the gap before choosing a focused correction or a fresh explanation.** A first attempt, a coached retry, and an independent retest each have their own record. Closed-book algorithm practice follows your workspace's review schedule. Work done after reading a solution is recorded separately.
 - **Connect project claims to evidence.** Start with a page action or requirement, then check the code, logs, or actual behavior. Describe your part and any AI assistance accurately when discussing your contribution.
 - **Resume from the ledger.** Read current progress before assigning review or new material. Update the ledger before writing a checkpoint. Near a hard stop, leave the unfinished step for next time.
 
@@ -97,6 +111,8 @@ learning-coach-skill/
 **What if I only want to see how it teaches?** Ask for a demonstration. You can see sample questions and answers, and you can start a formal exercise separately when you're ready.
 
 ## Recent update
+
+**v0.12.0** distinguishes deep lessons, focused questions, step-by-step teaching, independent assessment, and quick review. It traces state changes with concrete examples and pauses questions to reteach recurring misconceptions. Study records follow the existing ledger rules.
 
 **v0.11.0** plans reviews around available capacity, reserves time for independent recall before introducing new material, and rotates review topics. It separates applied exercises from the main interview question and reports overdue, due today, and future reviews separately. See [CHANGELOG.md](./CHANGELOG.md).
 
