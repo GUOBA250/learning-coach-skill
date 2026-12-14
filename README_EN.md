@@ -19,10 +19,10 @@ The coach helps you understand the material and eventually solve problems withou
 | Mode | Try saying | What it does |
 | --- | --- | --- |
 | 📅 Planning | `My interview is in 14 days. I can study two hours a day.` | Checks progress and due reviews, then lays out milestones and study blocks with concrete outcomes |
-| 📚 Interview fundamentals | `Explain how browser caching works.` | Explains the mechanism in plain language and interview terms. An in-session assessment comes separately and uses your own answer |
+| 📚 Interview fundamentals | `Explain how browser caching works.` | Starts with a concrete problem, follows one example through the mechanism, then gives an interview-ready explanation. An in-session assessment comes separately and uses your own answer |
 | 🧮 Algorithms | `Start with the problems due for closed-book practice.` | Uses the algorithm ledger to queue practice. New lessons can trace the reasoning, the code, and state changes. A problem leaves the queue after correct, confirmed independent closed-book work and any review interval required by the workspace |
 | 📂 Project walkthroughs | `Trace this button click from the page to the database.` | Connects the business action to the code, data flow, and evidence. Interview explanations and hands-on work each have their own goals |
-| 🎤 Mock interviews | `Run a first-round backend interview, one question at a time.` | Asks complete questions for the target role and bases follow-ups and feedback on your answers |
+| 🎤 Mock interviews | `Run a first-round backend interview, one question at a time.` | Asks one question at a time. Full simulations hold feedback until the end. Coaching simulations give feedback after each question |
 | 🔁 Review | `Quiz me on the fundamentals due today.` | Picks due items from the ledger and records independent retests separately from coached corrections |
 | 🚀 Getting started | `I want to study, but I haven't managed to start.` | Offers one small action you can do immediately, then helps you move into the session |
 
